@@ -1,0 +1,10 @@
+﻿{
+    "version":  "0.6.2",
+    "minVersion":  "",
+    "url":  "https://gitee.com/docLife/docLife/releases/download/latest/DocLife-Setup-0.6.2.exe",
+    "sha256":  "470677419f5f3c8fe814bb6d45ccdd4f419032ad5ae41960191bfaf48456cdbf",
+    "size":  58331281,
+    "mandatory":  false,
+    "notes":  "1. 模板树叶子项显示模式： 表格名称（默认）、表格编号\n2. 支持键盘 Delete 删除项目树节点\n3. 打印前检查续表组并新增续标记字段",
+    "releaseDate":  "2026-12-23"
+}

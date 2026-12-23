@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocLife 公路工程质检资料整编软件（多省统一用表模板库）</title>
+<meta name="description" content="DocLife 公路工程质检资料整编软件：按各省《公路工程施工监理统一用表》模板化填报，工程信息自动填充，单位分部分项划分、质量保证资料一览表、整册连续打印。四川 2026 年版已上线，其他省份陆续推出。免费下载，离线可用。">
+<link rel="canonical" href="https://doclife.traesite.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DocLife 资料">
+<meta property="og:title" content="DocLife 公路工程质检资料管理软件">
+<meta property="og:description" content="按各省统一用表模板化填报，工程信息自动填充，整册连续打印。四川 2026 年版已上线，其他省份陆续推出。软件免费下载，离线可用。">
+<meta property="og:url" content="https://doclife.traesite.cn/">
+<meta property="og:image" content="https://doclife.traesite.cn/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg">
+<style>
+  :root {
+    --site-bg: #f8f9fb;
+    --site-fg: #242424;
+    --site-muted: #616161;
+    --site-border: #e3e6ea;
+    --site-surface: #ffffff;
+    --site-accent: #0f6cbd;
+    --site-on-accent: #ffffff;
+    --site-font: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    --site-radius: 8px;
+    --site-space: 1;
+    --site-type: 1;
+    --site-motion: 1;
+
+    --fg: var(--site-fg);
+    --muted: var(--site-muted);
+    --line: var(--site-border);
+    --bg: var(--site-bg);
+    --surface: var(--site-surface);
+    --accent: var(--site-accent);
+    --on-accent: var(--site-on-accent);
+    --sp: var(--site-space);
+    --tp: var(--site-type);
+    --mo: var(--site-motion);
+    --accent-dark: color-mix(in srgb, var(--accent) 84%, #000);
+    --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    --layer: 0 1.6px 3.6px rgba(0, 0, 0, .1), 0 .3px .9px rgba(0, 0, 0, .07);
+    --layer-hi: 0 12px 28px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--site-font);
+    font-size: calc(16px * var(--tp));
+    line-height: 1.7;
+  }
+  h1, h2, h3 { line-height: 1.25; font-weight: 600; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-dark); text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: .92em; background: var(--accent-soft); padding: 1px 5px; border-radius: calc(var(--site-radius) * .4); }
+  [hidden] { display: none !important; }
+  .skip { position: absolute; left: -9999px; top: 0; }
+  .skip:focus { left: calc(16px * var(--sp)); top: calc(16px * var(--sp)); z-index: 20; background: var(--surface); padding: 8px 14px; border-radius: var(--site-radius); box-shadow: var(--layer-hi); }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 calc(22px * var(--sp)); }
+
+  /* 顶部导航 */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; gap: calc(18px * var(--sp)); height: calc(60px * var(--sp)); }
+  .brand { display: flex; align-items: center; gap: calc(10px * var(--sp)); color: var(--fg); font-weight: 600; letter-spacing: .3px; }
+  .brand:hover { color: var(--fg); text-decoration: none; }
+  .brand img { width: 26px; height: 26px; }
+  .nav nav { display: flex; gap: calc(4px * var(--sp)); margin-left: auto; }
+  .nav nav a { padding: calc(6px * var(--sp)) calc(12px * var(--sp)); border-radius: calc(var(--site-radius) * .75); color: var(--muted); font-size: calc(15px * var(--tp)); }
+  .nav nav a:hover { color: var(--fg); background: var(--accent-soft); text-decoration: none; }
+
+  /* 按钮 */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: calc(11px * var(--sp)) calc(22px * var(--sp));
+    border-radius: calc(var(--site-radius) * .75);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    font-size: calc(15px * var(--tp));
+    transition: background calc(180ms * var(--mo)) ease, border-color calc(180ms * var(--mo)) ease, color calc(180ms * var(--mo)) ease, box-shadow calc(180ms * var(--mo)) ease;
+  }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: var(--on-accent); text-decoration: none; }
+  .btn.small { padding: calc(7px * var(--sp)) calc(15px * var(--sp)); font-size: calc(14px * var(--tp)); }
+  .btn.ghost { background: var(--surface); color: var(--accent); border-color: var(--line); box-shadow: var(--layer); }
+  .btn.ghost:hover { color: var(--accent-dark); border-color: var(--accent); background: var(--accent-soft); }
+
+  /* 首屏 */
+  .hero { padding: calc(64px * var(--sp)) 0 calc(48px * var(--sp)); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: calc(44px * var(--sp)); align-items: center; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: calc(14px * var(--tp)); letter-spacing: .6px; }
+  .hero h1 { font-size: calc(42px * var(--tp)); margin-top: calc(10px * var(--sp)); letter-spacing: .5px; }
+  .hero .lead { margin-top: calc(16px * var(--sp)); color: var(--muted); font-size: calc(17px * var(--tp)); max-width: 46ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: calc(12px * var(--sp)); margin-top: calc(26px * var(--sp)); }
+  .facts { display: flex; flex-wrap: wrap; gap: calc(8px * var(--sp)) calc(18px * var(--sp)); margin-top: calc(18px * var(--sp)); color: var(--muted); font-size: calc(14px * var(--tp)); }
+  .facts span::before { content: "·"; margin-right: 8px; color: var(--accent); }
+  .facts span:first-child::before { content: none; margin: 0; }
+  .shot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--site-radius); box-shadow: var(--layer-hi); padding: calc(10px * var(--sp)); }
+  .shot img { border-radius: calc(var(--site-radius) * .5); border: 1px solid var(--line); }
+  .shot figcaption { margin-top: calc(8px * var(--sp)); color: var(--muted); font-size: calc(13px * var(--tp)); text-align: center; }
+
+  /* 区块 */
+  section.band { padding: calc(56px * var(--sp)) 0; }
+  section.band + section.band { border-top: 1px solid var(--line); }
+  .sec-head { max-width: 62ch; }
+  .sec-head h2 { font-size: calc(28px * var(--tp)); }
+  .sec-head p { margin-top: calc(10px * var(--sp)); color: var(--muted); }
+
+  .grid { display: grid; gap: calc(18px * var(--sp)); margin-top: calc(28px * var(--sp)); }
+  .grid.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--site-radius);
+    box-shadow: var(--layer); padding: calc(22px * var(--sp)) calc(22px * var(--sp));
+    transition: box-shadow calc(180ms * var(--mo)) ease, transform calc(180ms * var(--mo)) ease, border-color calc(180ms * var(--mo)) ease;
+  }
+  .card:hover { box-shadow: var(--layer-hi); transform: translateY(calc(-2px * var(--mo))); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+  .card h3 { font-size: calc(17px * var(--tp)); }
+  .card p { margin-top: calc(8px * var(--sp)); color: var(--muted); font-size: calc(15px * var(--tp)); }
+  .tag { display: inline-block; font-size: calc(12px * var(--tp)); color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: calc(10px * var(--sp)); }
+  .tag.muted { color: var(--muted); background: color-mix(in srgb, var(--muted) 12%, var(--surface)); }
+
+  /* 图文交替 */
+  .flow { display: grid; gap: calc(40px * var(--sp)); margin-top: calc(32px * var(--sp)); }
+  .flow .row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: calc(30px * var(--sp)); align-items: center; }
+  .flow .row.rev .txt { order: 2; }
+  .flow .txt h3 { font-size: calc(21px * var(--tp)); }
+  .flow .txt p { margin-top: calc(10px * var(--sp)); color: var(--muted); }
+  .flow .txt ul { margin: calc(12px * var(--sp)) 0 0; padding-left: calc(20px * var(--sp)); color: var(--muted); font-size: calc(15px * var(--tp)); }
+  .flow .txt li { margin: calc(4px * var(--sp)) 0; }
+
+  /* 下载卡 */
+  .dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(24px * var(--sp)); align-items: center; }
+  .dl-actions { display: flex; flex-wrap: wrap; gap: calc(10px * var(--sp)); align-items: center; justify-content: flex-end; }
+  .dl .ver { font-size: calc(26px * var(--tp)); font-weight: 600; }
+  .dl .date { color: var(--muted); font-size: calc(14px * var(--tp)); margin-left: 10px; }
+  .meta { margin-top: calc(10px * var(--sp)); color: var(--muted); font-size: calc(13px * var(--tp)); word-break: break-all; }
+  .copy-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: 8px; padding: 2px 10px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+    font-family: inherit; font-size: calc(12px * var(--tp)); line-height: 1.6;
+    cursor: pointer; vertical-align: baseline;
+    transition: border-color calc(180ms * var(--mo)) ease, color calc(180ms * var(--mo)) ease;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .copy-btn.done { border-color: var(--accent); color: var(--accent-dark); }
+  .verify { margin-top: calc(12px * var(--sp)); padding: calc(12px * var(--sp)) calc(14px * var(--sp)); border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: calc(var(--site-radius) * .5); color: var(--muted); font-size: calc(13px * var(--tp)); }
+  .verify code { word-break: break-all; }
+  .notes { margin-top: calc(18px * var(--sp)); border-top: 1px dashed var(--line); padding-top: calc(14px * var(--sp)); white-space: pre-line; font-size: calc(14px * var(--tp)); color: var(--muted); }
+  .notes b { color: var(--fg); display: block; margin-bottom: calc(6px * var(--sp)); font-weight: 600; }
+  .err { color: #a4262c; }
+
+  ol.steps { margin: calc(20px * var(--sp)) 0 0; padding-left: calc(22px * var(--sp)); }
+  ol.steps li { margin: calc(8px * var(--sp)) 0; }
+  .warn {
+    margin-top: calc(20px * var(--sp));
+    border-left: 3px solid #d9822b;
+    background: color-mix(in srgb, #d9822b 8%, var(--surface));
+    padding: calc(12px * var(--sp)) calc(16px * var(--sp));
+    border-radius: calc(var(--site-radius) * .5);
+    color: #7a4a12;
+    font-size: calc(14px * var(--tp));
+  }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(18px * var(--sp)); margin-top: calc(24px * var(--sp)); }
+
+  /* 交流群 */
+  .qq {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(36px * var(--sp));
+    align-items: center; margin-top: calc(24px * var(--sp));
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--site-radius);
+    box-shadow: var(--layer); padding: calc(28px * var(--sp));
+  }
+  .qq-name { font-weight: 600; font-size: calc(18px * var(--tp)); }
+  .qq-num { margin-top: calc(10px * var(--sp)); color: var(--muted); font-size: calc(15px * var(--tp)); }
+  .qq-num code { font-size: 1em; }
+  .qq .btn { margin-top: calc(20px * var(--sp)); }
+  .qq-tip { margin-top: calc(12px * var(--sp)); color: var(--muted); font-size: calc(13px * var(--tp)); }
+  .qq-code { margin: 0; text-align: center; }
+  .qq-code img { width: 190px; max-width: 100%; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: calc(var(--site-radius) * .6); }
+  .qq-code figcaption { margin-top: calc(8px * var(--sp)); color: var(--muted); font-size: calc(13px * var(--tp)); }
+
+  details { border: 1px solid var(--line); background: var(--surface); border-radius: var(--site-radius); box-shadow: var(--layer); padding: calc(12px * var(--sp)) calc(18px * var(--sp)); margin-top: calc(12px * var(--sp)); }
+  details summary { cursor: pointer; font-weight: 600; font-size: calc(15px * var(--tp)); list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--accent); font-weight: 600; }
+  details[open] summary::before { content: "–"; }
+  details p { margin-top: calc(8px * var(--sp)); color: var(--muted); font-size: calc(15px * var(--tp)); }
+
+  footer { border-top: 1px solid var(--line); background: var(--surface); padding: calc(28px * var(--sp)) 0 calc(36px * var(--sp)); color: var(--muted); font-size: calc(13px * var(--tp)); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: calc(10px * var(--sp)) calc(24px * var(--sp)); align-items: center; }
+  footer .grow { margin-left: auto; }
+
+  @media (max-width: 980px) {
+    .hero .wrap, .flow .row, .dl { grid-template-columns: minmax(0, 1fr); }
+    .dl-actions { justify-content: flex-start; }
+    .flow .row.rev .txt { order: 0; }
+    .grid.cols3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .duo { grid-template-columns: minmax(0, 1fr); }
+    .hero h1 { font-size: calc(34px * var(--tp)); }
+  }
+  @media (max-width: 640px) {
+    .nav nav { display: none; }
+    .grid.cols3 { grid-template-columns: minmax(0, 1fr); }
+    .grid.cols2 { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding-top: calc(40px * var(--sp)); }
+    .qq { grid-template-columns: minmax(0, 1fr); gap: calc(20px * var(--sp)); }
+    .qq-code { order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { :root { --mo: 0; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" title="DocLife公路工程资料软件"><img src="assets/logo.svg" alt="DocLife公路工程资料软件" title="DocLife公路工程资料软件">DocLife 资料</a>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#regions">省份</a>
+      <a href="#screens">界面</a>
+      <a href="#install">安装</a>
+      <a href="#contact">交流</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn small js-dl" href="https://gitee.com/docLife/docLife/releases/download/latest/DocLife-Setup-0.6.1.exe">下载</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">公路工程质检资料整编 · 省级统一用表模板库</p>
+        <h1>从模板到整册归档，<br>一套软件编完</h1>
+        <p class="lead">按各省《公路工程施工监理统一用表》的表式与单位分部分项划分规则编表：模板化填报、工程信息自动填充、项目树与质量保证资料一览表、按打印顺序整册出纸。工程资料存成一个 <code>.dlf</code> 文件，不依赖网络，也不用再拿 Excel 手工拼表。</p>
+        <div class="cta">
+          <a class="btn js-dl" href="https://gitee.com/docLife/docLife/releases/download/latest/DocLife-Setup-0.6.1.exe">下载 Windows 安装包</a>
+          <a class="btn ghost" href="#features">看看它解决什么</a>
+        </div>
+        <p class="facts">
+          <span>Windows 10 / 11 64 位</span>
+          <span>免费下载使用</span>
+          <span id="heroVersion">正在读取版本…</span>
+        </p>
+      </div>
+      <figure class="shot">
+        <img src="assets/new-sheet.webp" width="1440" height="773" alt="添加表格对话框：按工序「洞身开挖」列出该工序下的全部检验批表格，勾选后一次性加入本工程">
+        <figcaption>按工序一次性添表 / 快速搜索添加表</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>资料这件事，交给软件</h2>
+        <p>让资料一目了然，表格样式、表头信息、层级划分、打印顺序都是重复劳动；实测值、检查项目、签字才是人该填的。DocLife 资料按这个边界分工。</p>
+      </div>
+      <div class="grid cols3">
+        <article class="card">
+          <span class="tag">填报</span>
+          <h3>模板化填报，区域有语义</h3>
+          <p>按模板库原样呈现，单元格分成填写、只读说明、工程信息、汇总、时间五类区域，底色就是区域类型。双击只读区可临时解锁，只改本工程这份表，不动模板。</p>
+        </article>
+        <article class="card">
+          <span class="tag">自动填充</span>
+          <h3>工程信息一次录入，全工程带出</h3>
+          <p>表头的项目名称、工程编号、建设 / 施工 / 设计 / 监理单位由 <code>#projectName</code> 这类占位符带出。改了工程信息或节点名称，点项目树上的「同步工程信息」重刷一次。</p>
+        </article>
+        <article class="card">
+          <span class="tag">组织</span>
+          <h3>项目树就是打印顺序</h3>
+          <p>单位工程、分部工程、分项工程与表格组成一棵树，自由拖拽排序。左侧点表格即打开填报，切表自动落库，编辑可撤销。</p>
+        </article>
+        <article class="card">
+          <span class="tag">查缺</span>
+          <h3>质量保证资料一览表</h3>
+          <p>按单位、分部、分项、资料四个页签列出全部节点，直接搜编号、桩号、名称、备注；双击单元格补属性，与项目树双向同步，缺哪张表一眼看到。</p>
+        </article>
+        <article class="card">
+          <span class="tag">出纸</span>
+          <h3>单表或整册一次打印</h3>
+          <p>打印范围可选当前表或整个工程，支持按模板自带页面设置出纸、每页重复表头、上下左右页边距、页眉表名与页脚页码，右侧就是 A4 实际效果。</p>
+        </article>
+        <article class="card">
+          <span class="tag">交付</span>
+          <h3>自动更新与模板一览表</h3>
+          <p>程序内「文件 → 设置 → 软件更新」校验签名清单后直接升级；更多桥梁、隧道、涵洞检验批模板在「文件 → 模板」按需下载装入模板库。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="regions">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>一套软件，多省用表</h2>
+        <p>表式、检查项目和单位分部分项划分规则按省份成套整理成模板库。工程管理、填报、一览表、打印、模板市场这些能力与省份无关——换省，只是换一套模板。</p>
+      </div>
+      <div class="grid cols2">
+        <article class="card">
+          <span class="tag">已上线</span>
+          <h3>四川省 · 2026 年版</h3>
+          <p>按《四川省公路工程施工监理统一用表（2026 年版）》的表式与单位分部分项划分规则整理。路基示例模板随软件自带，桥梁、隧道、涵洞等检验批模板在模板市场按需装载。</p>
+        </article>
+        <article class="card">
+          <span class="tag muted">陆续推出</span>
+          <h3>其他省份</h3>
+          <p>随各省统一用表的发布节奏逐省适配，优先做需求集中的省份。你所在省份还没上线，可以进群说明，我们按实际需求排期。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>界面长这样</h2>
+        <p>三个高频动作：建工程、查缺表、整册出纸。</p>
+      </div>
+      <div class="flow">
+        <div class="row">
+          <figure class="shot">
+            <img src="assets/new-project.webp" width="650" height="440" loading="lazy" alt="新建工程对话框：填写工程名称，选择工程类型，公路工程可选">
+            <figcaption>新建工程：只问名称与类型</figcaption>
+          </figure>
+          <div class="txt">
+            <h3>建工程从两个输入开始</h3>
+            <p>工程名称打印在每张表的表头，也是 <code>#projectName</code> 占位符的取值来源；工程类型决定后续启用哪套划分规则。</p>
+            <ul>
+              <li>公路工程已开放，市政、水利、房屋建筑工程按类型陆续启用</li>
+              <li>工程编号、四方单位在「工程信息」里补填，随时可改</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row rev">
+          <figure class="shot">
+            <img src="assets/quality-table.webp" width="1250" height="520" loading="lazy" alt="质量保证资料一览表：单位、分部、分项、资料四个页签，搜索框与编号桩号名称列头">
+            <figcaption>质量保证资料一览表</figcaption>
+          </figure>
+          <div class="txt">
+            <h3>编到一半，先看看缺什么</h3>
+            <p>一览表把树上的编号、桩号、名称、备注摊平成一张可搜索的表，列头按层级切换；在表里改的属性会立即写回工程库，项目树同步更新。</p>
+            <ul>
+              <li>四个页签对应单位 / 分部 / 分项 / 资料四个层级</li>
+              <li>搜索支持编号、名称、桩号、备注混合关键词</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row">
+          <figure class="shot">
+            <img src="assets/print-book.webp" width="1440" height="785" loading="lazy" alt="打印：打印范围可以以单位分部分项或自定义目录打印，左侧为纸张方向页边距设置，右侧为打印预览">
+            <figcaption>打印预览</figcaption>
+          </figure>
+          <div class="txt">
+            <h3>交资料时，整册直接出纸</h3>
+            <p>打印范围切到「整个工程」，按树的顺序连续出纸，张数在标题上写清楚。勾选「按模板页面设置」后，横竖向、纸张跟随模板本身。</p>
+            <ul>
+              <li>每页重复表头、页眉表名、页脚页码按需勾选</li>
+              <li>页边距按毫米设置，装订侧留够即可</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>下载</h2>
+        <p>免费下载，按需购买模板。</p>
+      </div>
+      <div class="card" style="margin-top:calc(24px * var(--sp))">
+        <div class="dl">
+          <div>
+            <span class="ver" id="version">正在读取版本信息…</span>
+            <span class="date" id="date"></span>
+            <p class="meta" id="filemeta" hidden></p>
+            <p class="meta" id="checkRow" hidden>
+              SHA-256 <code id="sha256val"></code>
+              <button type="button" class="copy-btn" id="copySha">复制</button>
+            </p>
+            <p class="meta err" id="error" hidden></p>
+          </div>
+          <div class="dl-actions">
+            <a class="btn js-dl" href="https://gitee.com/docLife/docLife/releases/download/latest/DocLife-Setup-0.6.1.exe">下载 Windows 安装包</a>
+            <a class="btn ghost" id="prevDl" href="https://gitee.com/docLife/docLife/releases/download/latest/DocLife-Setup-0.6.1.exe" hidden>上个版本</a>
+          </div>
+        </div>
+        <p class="verify" id="verifyBox" hidden>
+          <b>怎么确认拿到的是官方安装包：</b>下载完成后，在文件所在文件夹的地址栏输入 <code>cmd</code> 回车，执行
+          <code id="verifyCmd"></code>，把输出的值与本页 SHA-256 对比，一致即为官方发布的安装包；不一致请勿运行，并换回上面的下载按钮重新获取。
+        </p>
+        <div id="notesBox" hidden>
+          <p class="notes"><b>本次更新</b><span id="notes"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>安装与升级</h2>
+      </div>
+      <div class="card">
+        <ol class="steps">
+          <li>下载 <code>DocLife-Setup-x.y.z.exe</code>，双击运行。</li>
+          <li>若 Windows 弹出蓝色的 <strong>「已保护你的电脑」</strong> 提示：点 <strong>「更多信息」</strong> → <strong>「仍要运行」</strong>。
+            这是因为安装包还没有购买代码签名证书，程序本身没有任何问题。</li>
+          <li>安装向导一路「下一步」即可。<strong>不需要管理员密码</strong>：程序装在当前用户目录下。</li>
+          <li>升级时直接装新版即可，工程文件（<code>.dlf</code>）和模板不受影响；已填内容不会丢。</li>
+        </ol>
+        <p class="warn">
+          如果你下载到的是 <code>DocLife-x.y.z.zip</code>（绿色版），解压后直接运行里面的 <code>DocLife.exe</code> 即可，
+          <strong>但绿色版不能自动更新</strong>：每次升级都要重新下载并覆盖解压。请优先使用上面的安装包。
+        </p>
+      </div>
+      <div class="duo">
+        <article class="card">
+          <h3>已安装过？不用重新下载</h3>
+          <p>打开软件 → 左下角 <strong>文件</strong> → <strong>设置 → 软件更新 → 检查更新</strong>，
+            有新版本时会直接提示下载并自动完成安装。需要手动指定更新源时，在同一页填写 <code>latest.json</code> 地址即可（留空则用安装包内置地址）。</p>
+        </article>
+        <article class="card">
+          <h3>模板资料库</h3>
+          <p>丰富的模板库，尽在<strong>文件 → 模板</strong> ，模板持续更新中。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>装不上、用不顺手、想加功能来群里</h2>
+        <p>安装报错、表格填不对、想要功能，都可以直接在群里说。反馈问题时先在程序内「文件 → 诊断日志 → 导出到桌面」，把导出的文本一并发出来，能省掉大半来回确认。</p>
+      </div>
+      <div class="qq">
+        <div class="qq-txt">
+          <p class="qq-name">DocLife 资料交流群</p>
+          <p class="qq-num">群号 <code>373041141</code></p>
+          <a class="btn" href="https://qm.qq.com/q/OkxoRZW2U8" target="_blank" rel="noopener">点此加入 QQ 群</a>
+          <p class="qq-tip">手机上点按钮可直接加入；电脑上用 QQ 扫码，或搜索群号添加。</p>
+        </div>
+        <figure class="qq-code">
+          <img src="assets/qq-group.webp" width="560" height="560" loading="lazy" alt="DocLife 资料交流群二维码，群号 373041141">
+          <figcaption>扫码加入 · 群号 373041141</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见问题</h2>
+      </div>
+      <details>
+        <summary>支持哪些省份？</summary>
+        <p>目前四川（2026 年版）已上线，其他省份随各地统一用表发布陆续适配。各省模板库独立成套，工程管理、填报、一览表、整册打印这些功能不随省份变化；省份还没上线时，可以先拿自带的路基示例模板试用。</p>
+      </details>
+      <details>
+        <summary>需要联网吗？</summary>
+        <p>填报、保存、打印全程离线可用。只有检查更新和模板市场下载需要网络。</p>
+      </details>
+      <details>
+        <summary>工程文件是什么格式，会被别人打开吗？</summary>
+        <p>工程是单文件 <code>.dlf</code>（SQLite 数据库），里面包含项目树、表格实例、已填内容和格式；模板集合是 <code>.dlt</code>。拷到另一台电脑用 DocLife 资料打开即可，不需要导出转换。</p>
+      </details>
+      <details>
+        <summary>改了工程信息，表头为什么没变？</summary>
+        <p>占位符只在建表和手动同步时替换。改完工程信息或节点名称，点项目树工具条上的「同步工程信息」，全工程重刷一次并提示更新了多少个单元格。</p>
+      </details>
+      <details>
+        <summary>不想让某格被同步覆盖怎么办？</summary>
+        <p>选中该格，用格式栏的「锁定」。锁定格会跳过同步、批量勾选和日期回填；解锁同样在格式栏操作，改动都会进撤销栈。</p>
+      </details>
+      <details>
+        <summary>软件收费吗？</summary>
+        <p>软件本体免费下载、免费使用，升级不额外收费。模板按集合买断，一次付费长期使用；自带的路基示例模板可以直接拿来试用。</p>
+      </details>
+      <details>
+        <summary>支持哪些系统？</summary>
+        <p>Windows 10 / 11 的 64 位系统。安装时若检测到缺少 Visual C++ 运行库会自动补装，已安装则跳过。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© OnePoint · DocLife 资料</span>
+    <span id="footVersion"></span>
+    <span class="grow">问题反馈：加 QQ 群 <a href="https://qm.qq.com/q/OkxoRZW2U8" target="_blank" rel="noopener">373041141</a>，或在程序内「文件 → 诊断日志 → 导出到桌面」，把导出的文本发给开发者。</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var shaValue = '';
+  var RELEASE_API = 'https://gitee.com/api/v5/repos/docLife/docLife/releases/tags/latest';
+  var dlButtons = document.querySelectorAll('.js-dl');
+  var prevBtn = $('prevDl');
+
+  function fail(msg) {
+    $('version').textContent = 'DocLife 资料';
+    $('heroVersion').textContent = '版本信息读取失败';
+    var el = $('error');
+    el.textContent = msg + ' 下载按钮已指向已知可用版本，装好后再在软件内「文件 → 设置 → 软件更新」检查是否有新版。';
+    el.hidden = false;
+  }
+
+  function humanSize(bytes) {
+    if (!bytes || bytes < 0) return '';
+    var mb = bytes / 1048576;
+    return (mb >= 10 ? mb.toFixed(0) : mb.toFixed(1)) + ' MB';
+  }
+
+  function parseVersion(text) {
+    var m = /^(\d+)\.(\d+)\.(\d+)$/.exec(String(text || '').trim());
+    return m ? [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)] : null;
+  }
+
+  function compareVersion(a, b) {
+    for (var i = 0; i < 3; i++) {
+      if (a[i] !== b[i]) return a[i] - b[i];
+    }
+    return 0;
+  }
+
+  function setDownloadLinks(url) {
+    for (var i = 0; i < dlButtons.length; i++) {
+      dlButtons[i].href = url;
+      dlButtons[i].removeAttribute('download');
+      dlButtons[i].hidden = false;
+    }
+  }
+
+  // 查询 Gitee Release 里实际存在的安装包，避免链接指向已被清理的版本而 404。
+  // 按版本号从大到小排序：最新的作为当前版本，下一个作为「上个版本」。
+  function fetchInstallers() {
+    return fetch(RELEASE_API, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (rel) {
+        var list = [];
+        var assets = (rel && rel.assets) || [];
+        for (var i = 0; i < assets.length; i++) {
+          var a = assets[i];
+          var m = /^DocLife-Setup-(\d+\.\d+\.\d+)\.exe$/i.exec(a.name || '');
+          if (!m || !a.browser_download_url) continue;
+          list.push({
+            version: parseVersion(m[1]),
+            text: m[1],
+            url: a.browser_download_url,
+            size: a.size
+          });
+        }
+        list.sort(function (x, y) { return compareVersion(y.version, x.version); });
+        return list;
+      })
+      .catch(function () { return []; });
+  }
+
+  Promise.all([
+    fetch('latest.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }),
+    fetchInstallers()
+  ]).then(function (results) {
+    var m = results[0];
+    var installers = results[1];
+    if (!m || !m.version || !m.url) throw new Error('清单内容不完整');
+
+    var manifestVersion = parseVersion(m.version);
+    var current = null;
+    var previous = null;
+    var matched = true;
+
+    if (installers.length) {
+      current = installers[0];
+      if (installers.length > 1) previous = installers[1];
+      matched = !!manifestVersion && compareVersion(current.version, manifestVersion) === 0;
+    }
+
+    var href = current ? current.url : new URL(m.url, document.baseURI).href;
+    setDownloadLinks(href);
+
+    if (previous && prevBtn) {
+      prevBtn.href = previous.url;
+      prevBtn.hidden = false;
+    } else if (prevBtn) {
+      prevBtn.hidden = true;
+    }
+
+    var shownVersion = current && !matched ? current.text : m.version;
+    $('version').textContent = 'v' + shownVersion;
+    $('heroVersion').textContent = '最新版 v' + shownVersion;
+    $('footVersion').textContent = '当前版本 v' + shownVersion;
+
+    if (matched) {
+      if (m.releaseDate) $('date').textContent = '发布于 ' + m.releaseDate;
+
+      var meta = [];
+      var size = humanSize(m.size);
+      if (size) meta.push('安装包约 ' + size);
+      if (m.minVersion) meta.push('低于 v' + m.minVersion + ' 需整包升级');
+      if (meta.length) {
+        $('filemeta').innerHTML = meta.join('　·　');
+        $('filemeta').hidden = false;
+      }
+
+      if (m.sha256) {
+        shaValue = m.sha256;
+        $('sha256val').textContent = m.sha256;
+        var fileName = decodeURIComponent(href.split('/').pop() || 'DocLife-Setup.exe');
+        $('verifyCmd').textContent = 'certutil -hashfile ' + fileName + ' SHA256';
+        $('checkRow').hidden = false;
+        $('verifyBox').hidden = false;
+      }
+
+      if (m.notes) {
+        $('notes').textContent = m.notes;
+        $('notesBox').hidden = false;
+      }
+    } else if (current) {
+      var curMeta = [];
+      var curSize = humanSize(current.size);
+      if (curSize) curMeta.push('安装包约 ' + curSize);
+      if (curMeta.length) {
+        $('filemeta').innerHTML = curMeta.join('　·　');
+        $('filemeta').hidden = false;
+      }
+    }
+  }).catch(function (e) {
+    fail('读取 latest.json 失败（' + e.message + '）。请通过 HTTP 访问本页面，或刷新重试。');
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand('copy')) resolve(); else reject(new Error('copy failed'));
+      } catch (err) {
+        reject(err);
+      }
+      document.body.removeChild(ta);
+    });
+  }
+
+  var copyBtn = $('copySha');
+  copyBtn.addEventListener('click', function () {
+    if (!shaValue) return;
+    copyText(shaValue).then(function () {
+      copyBtn.textContent = '已复制';
+      copyBtn.classList.add('done');
+      setTimeout(function () {
+        copyBtn.textContent = '复制';
+        copyBtn.classList.remove('done');
+      }, 1600);
+    }).catch(function () {
+      copyBtn.textContent = '请手动选中复制';
+      setTimeout(function () { copyBtn.textContent = '复制'; }, 2400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
